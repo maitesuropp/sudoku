@@ -1,0 +1,27 @@
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 42px);
+  width: max-content;
+  border: 2px solid #222;
+}
+
+.sudoku-cell {
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #999;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.sudoku-cell.box-right {
+  border-right: 2px solid #222;
+}
+
+.sudoku-cell.box-bottom {
+  border-bottom: 2px solid #222;
+}
+.sudoku-cell.duplicate {
+  background-color: #ffd9d9;
+  color: #b00020;
+}
