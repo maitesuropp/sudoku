@@ -30,6 +30,7 @@ export default function SudokuBoard({ user = null }) {
   const [assisted, setAssisted] = useState(false);
   const [stats, setStats] = useState(() => user?.stats ? { ...user.stats } : { ...EMPTY_STATS });
   const [earnedPoints, setEarnedPoints] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
   const awardedRef = useRef(false);
 
   const isSolved = isPuzzleSolved(cells, game.solution);
@@ -141,12 +142,20 @@ export default function SudokuBoard({ user = null }) {
               const given = game.puzzle[index] !== "";
               const conflict = value !== "" && hasConflict(cells, row, column, value);
               const invalid = conflict;
+              const selectedRow = selectedIndex === null ? -1 : Math.floor(selectedIndex / 9);
+              const selectedColumn = selectedIndex === null ? -1 : selectedIndex % 9;
+              const selectedValue = selectedIndex === null ? "" : cells[selectedIndex];
+              const sameBox = selectedIndex !== null && Math.floor(row / 3) === Math.floor(selectedRow / 3) && Math.floor(column / 3) === Math.floor(selectedColumn / 3);
+              const isPeer = selectedIndex !== null && (row === selectedRow || column === selectedColumn || sameBox);
               const classes = [
                 "sudoku-cell",
                 column % 3 === 2 && column !== 8 ? "box-right" : "",
                 row % 3 === 2 && row !== 8 ? "box-bottom" : "",
                 given ? "given" : "",
                 invalid ? "invalid" : "",
+                isPeer ? "peer" : "",
+                selectedValue !== "" && value === selectedValue ? "same-number" : "",
+                selectedIndex === index ? "selected" : "",
               ].filter(Boolean).join(" ");
 
               return (
@@ -159,6 +168,8 @@ export default function SudokuBoard({ user = null }) {
                   inputMode="numeric"
                   maxLength={1}
                   value={value}
+                  onFocus={() => setSelectedIndex(index)}
+                  onClick={() => setSelectedIndex(index)}
                   readOnly={given || isSolved}
                   onChange={(event) => handleChange(index, event.target.value)}
                 />
