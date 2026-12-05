@@ -1,4 +1,4 @@
-# Sudoku Pro 🎲
+# Sudoku
 
 **Sudoku web completo con tableros aleatorios, cuentas de usuario, puntuaciones por tiempo,
 logros y panel de administración.**
