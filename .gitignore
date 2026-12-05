@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Base de datos local (contiene cuentas de usuario)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Registros y temporales
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Cobertura de tests
+coverage/

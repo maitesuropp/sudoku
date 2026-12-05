@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku Pro — Juega, compite y mejora</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <button class="brand" id="brandHome" type="button">
+      <span class="brand-icon">9</span>
+      <span>Sudoku<span class="brand-dot">·</span>Pro</span>
+    </button>
+
+    <nav class="nav hidden" id="mainNav" aria-label="Navegación principal">
+      <button class="nav-link active" data-view="play" type="button">Jugar</button>
+      <button class="nav-link" data-view="profile" type="button">Perfil</button>
+      <button class="nav-link hidden" data-view="admin" id="navAdmin" type="button">Administración</button>
+    </nav>
+
+    <div class="userbox hidden" id="userBox">
+      <span class="user-chip">
+        <span id="userName">—</span>
+        <span class="role-tag hidden" id="userRole">admin</span>
+      </span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== AUTENTICACIÓN ===================== -->
+    <section class="view" id="view-auth">
+      <div class="auth-layout">
+        <div class="auth-hero">
+          <h1>El sudoku de siempre, con tu progreso de verdad.</h1>
+          <p>Tableros aleatorios con solución única, cuatro niveles de dificultad, puntajes por tiempo y logros personales.</p>
+          <ul class="hero-list">
+            <li><span>🎲</span> Miles de combinaciones distintas</li>
+            <li><span>⏱️</span> Más rápido, más puntos</li>
+            <li><span>🏅</span> Logros y estadísticas en tu perfil</li>
+            <li><span>🛡️</span> Cuentas seguras y panel de administración</li>
+          </ul>
+        </div>
+
+        <div class="card auth-card">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-auth-tab="login" type="button">Iniciar sesión</button>
+            <button class="tab" data-auth-tab="register" type="button">Crear cuenta</button>
+          </div>
+
+          <form id="loginForm" class="form" novalidate>
+            <label class="field">
+              <span>Usuario o correo</span>
+              <input id="loginLogin" name="login" autocomplete="username" placeholder="tu_usuario" required>
+            </label>
+            <label class="field">
+              <span>Contraseña</span>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            </label>
+            <p class="form-error hidden" id="loginError"></p>
+            <button class="btn primary block" type="submit" id="loginSubmit">Entrar</button>
+          </form>
+
+          <form id="registerForm" class="form hidden" novalidate>
+            <div class="grid-2">
+              <label class="field">
+                <span>Nombre</span>
+                <input id="regName" autocomplete="name" placeholder="Tu nombre">
+              </label>
+              <label class="field">
+                <span>Usuario</span>
+                <input id="regUsername" autocomplete="username" placeholder="usuario_123">
+              </label>
+            </div>
+            <label class="field">
+              <span>Correo electrónico</span>
+              <input id="regEmail" type="email" autocomplete="email" placeholder="tu@correo.com">
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Contraseña</span>
+                <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+              </label>
+              <label class="field">
+                <span>Repetir contraseña</span>
+                <input id="regPassword2" type="password" autocomplete="new-password" placeholder="Repite la contraseña">
+              </label>
+            </div>
+            <p class="hint">Debe tener entre 8 y 72 caracteres, con al menos una letra y un número.</p>
+            <p class="form-error hidden" id="registerError"></p>
+            <button class="btn primary block" type="submit" id="registerSubmit">Crear cuenta</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JUGAR ===================== -->
+    <section class="view hidden" id="view-play">
+      <div class="play-layout">
+        <div class="board-column">
+          <div class="toolbar">
+            <label class="field compact">
+              <span>Dificultad</span>
+              <select id="difficulty">
+                <option value="facil">Fácil</option>
+                <option value="medio" selected>Medio</option>
+                <option value="dificil">Difícil</option>
+                <option value="experto">Experto</option>
+              </select>
+            </label>
+            <button class="btn primary" id="newGameBtn" type="button">Nuevo juego</button>
+            <button class="btn" id="solveBtn" type="button">🧠 Resolver</button>
+          </div>
+
+          <div class="board-area">
+            <div class="board" id="board" role="grid" aria-label="Tablero de sudoku"></div>
+
+            <div class="board-msg hidden" id="boardLoading">
+              <span class="spinner"></span>
+              <span>Generando tablero…</span>
+            </div>
+
+            <div class="win hidden" id="win">
+              <div class="win-card">
+                <div class="win-emoji" id="winEmoji">🎉</div>
+                <h2 id="winTitle">¡Resuelto!</h2>
+                <p class="win-points"><span id="winPoints">0</span> <small>puntos</small></p>
+                <p class="win-detail" id="winDetail"></p>
+                <button class="btn primary" id="playAgainBtn" type="button">Jugar otra vez</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pad" id="pad" aria-label="Teclado numérico"></div>
+
+          <div class="actions">
+            <button class="btn" id="hintBtn" type="button">💡 Pista</button>
+            <button class="btn" id="undoBtn" type="button">↶ Deshacer</button>
+            <button class="btn" id="eraseBtn" type="button">⌫ Borrar</button>
+            <label class="toggle">
+              <input type="checkbox" id="autoCheck" checked>
+              <span>Resaltar errores</span>
+            </label>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="card stat-card">
+            <div class="stat-line"><span>Tiempo</span><strong id="timer">00:00</strong></div>
+            <div class="stat-line"><span>Errores</span><strong id="mistakes">0</strong></div>
+            <div class="stat-line"><span>Pistas</span><strong id="hintsLeft">3 / 3</strong></div>
+            <div class="stat-line"><span>Puntos totales</span><strong id="userPoints">0</strong></div>
+          </div>
+
+          <div class="card tips-card">
+            <h3>Cómo jugar</h3>
+            <ul>
+              <li>Selecciona una celda y escribe un número del 1 al 9.</li>
+              <li>No se puede repetir un número en la misma fila, columna ni caja de 3×3.</li>
+              <li>Cada error resta 10 puntos; cada pista, 15.</li>
+              <li>Cuanto antes termines, más puntos ganas.</li>
+              <li>Puedes usar el teclado: números, flechas y Retroceso.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== PERFIL ===================== -->
+    <section class="view hidden" id="view-profile">
+      <div class="section-head">
+        <div>
+          <h2>Mi perfil</h2>
+          <p class="muted" id="profileSubtitle"></p>
+        </div>
+        <button class="btn" id="refreshProfile" type="button">↻ Actualizar</button>
+      </div>
+      <div id="profileContent"></div>
+    </section>
+
+    <!-- ===================== ADMINISTRACIÓN ===================== -->
+    <section class="view hidden" id="view-admin">
+      <div class="section-head">
+        <div>
+          <h2>Administración</h2>
+          <p class="muted">Gestiona las cuentas de usuario y consulta las estadísticas del juego.</p>
+        </div>
+        <button class="btn" id="refreshAdmin" type="button">↻ Actualizar</button>
+      </div>
+
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="toolbar admin-toolbar">
+        <input class="input search" id="adminSearch" type="search" placeholder="Buscar por usuario, nombre o correo…" aria-label="Buscar usuarios">
+        <button class="btn primary" id="newUserBtn" type="button">＋ Nuevo usuario</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Partidas</th>
+              <th>Puntos</th>
+              <th>Creado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal hidden" id="userModal">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Nuevo usuario</h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Cerrar">✕</button>
+    </div>
+
+    <form id="userForm" class="form" novalidate>
+      <input type="hidden" id="userFormId">
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Nombre</span>
+          <input id="userFormName" placeholder="Nombre visible">
+        </label>
+        <label class="field">
+          <span>Usuario</span>
+          <input id="userFormUsername" placeholder="usuario_123">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Correo electrónico</span>
+        <input id="userFormEmail" type="email" placeholder="usuario@correo.com">
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Rol</span>
+          <select id="userFormRole">
+            <option value="user">Usuario</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Contraseña <em id="passwordHint">(obligatoria)</em></span>
+          <input id="userFormPassword" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+        </label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="userFormBanned">
+        <span>Cuenta bloqueada (no podrá iniciar sesión)</span>
+      </label>
+
+      <p class="form-error hidden" id="userFormError"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal>Cancelar</button>
+        <button type="submit" class="btn primary" id="userFormSubmit">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

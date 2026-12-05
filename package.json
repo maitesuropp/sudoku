@@ -1,0 +1,20 @@
+{
+  "name": "sudoku-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sudoku web con cuentas, panel de administración, puntajes y tests",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:watch": "node --test --watch \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^4.21.2"
+  }
+}
