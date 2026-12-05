@@ -229,22 +229,20 @@ git commit -m "Sudoku Pro: juego completo con cuentas, admin y tests"
 git branch -M main
 ```
 
-Después crea un repositorio vacío en <https://github.com/new> (sin README ni licencia)
-y conecta y sube:
+Este proyecto está publicado en:
+
+**<https://github.com/maitesuropp/sudoku>**
 
 ```bash
-git remote add origin https://github.com/TU_USUARIO/sudoku-pro.git
+git remote add origin https://github.com/maitesuropp/sudoku.git
 git push -u origin main
-```
-
-Si tienes GitHub CLI instalado (`gh`), puedes hacerlo en un paso:
-
-```bash
-gh repo create sudoku-pro --public --source=. --remote=origin --push
 ```
 
 > El repositorio no incluye datos de usuarios ni contraseñas: la base de datos se genera
 > de nuevo al ejecutar `npm start`, con el administrador inicial indicado arriba.
+>
+> La historia anterior del repositorio se conserva en la rama
+> `respaldo-antes-de-reemplazar`.
 
 ---
 
