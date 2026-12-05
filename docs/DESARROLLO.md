@@ -33,7 +33,7 @@
 |---------|-------------|
 | `npm start` | Arranca el servidor. |
 | `npm run dev` | Arranca con recarga automática. |
-| `npm test` | Ejecuta los 25 tests. |
+| `npm test` | Ejecuta los 27 tests. |
 | `npm run test:watch` | Tests en modo vigilancia. |
 
 ## Tests
@@ -42,6 +42,7 @@
   conflictos y conversión de tableros.
 - `tests/scoring.test.js`: fórmula, bonus por tiempo, penalizaciones, mínimos
   y validación de dificultades.
+- `tests/db.test.js`: creación del admin inicial y generación de contraseña aleatoria.
 - `tests/api.test.js`: registro, validaciones, login/logout, sesiones, partida
   completa, pistas, victoria, resolver automático, permisos de administración,
   CRUD, bloqueo de cuentas y protecciones del propio administrador.

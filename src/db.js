@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const bcrypt = require('bcryptjs');
 
@@ -67,8 +68,11 @@ function createDatabase(filename = ':memory:') {
 function seedAdmin(db, options = {}) {
   const username = String(options.username || 'admin').trim().toLowerCase();
   const email = String(options.email || 'admin@sudoku.local').trim().toLowerCase();
-  const password = String(options.password || 'Admin1234');
   const displayName = String(options.displayName || 'Administrador').trim();
+  const generatedPassword = !options.password;
+  const password = String(
+    options.password || crypto.randomBytes(12).toString('hex')
+  );
 
   const existing = db.prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1").get();
   if (existing) return null;
@@ -85,7 +89,8 @@ function seedAdmin(db, options = {}) {
     id: Number(result.lastInsertRowid),
     username,
     email,
-    password
+    password,
+    generatedPassword
   };
 }
 

@@ -1,44 +1,58 @@
 # Sudoku
 
-**Sudoku web completo con tableros aleatorios, cuentas de usuario, puntuaciones por tiempo,
-logros y panel de administración.**
+**Un sudoku web para jugar, mejorar tus tiempos y desbloquear logros.**
 
-Sudoku Pro es una aplicación full-stack pensada para jugar y competir contra uno mismo.
-El servidor genera cada tablero con **solución única**, guarda la solución y valida cada
-jugada, así que el cliente no puede hacer trampas. Cada partida queda registrada en tu
-perfil con su tiempo, errores, pistas y puntos obtenidos.
-
-![Node.js](https://img.shields.io/badge/Node.js-22.5%2B-339933?logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-25%20passing-1f9d6a)
+Cada partida genera un tablero 9×9 nuevo con **solución única**. El servidor valida cada
+jugada, mide tu tiempo y guarda tu progreso, así que competir contra ti mismo es parte
+del juego: menos errores, menos pistas y menos tiempo significan más puntos.
 
 ---
 
-## Características
+## Cómo jugar
 
-- 🎲 Tableros 9×9 aleatorios con solución única verificada en el servidor.
-- 🧩 Cuatro dificultades: **Fácil, Medio, Difícil y Experto**.
-- ⏱️ Cronómetro, detección de errores, 3 pistas por partida y botón **Resolver**.
-- 👤 Registro e inicio de sesión con validaciones y sesiones seguras.
-- 🏅 Perfil con estadísticas, historial, mejores marcas y **8 logros**.
-- 🛡️ Panel de administración con CRUD completo de usuarios y protección de cuentas.
-- 📱 Interfaz responsive, sin frameworks: HTML, CSS y JavaScript puro.
-- ✅ **25 tests automáticos** con el runner nativo de Node.
+- Rellena las celdas vacías con números del **1 al 9**.
+- No se puede repetir un número en la misma **fila**, **columna** ni **caja de 3×3**.
+- Selecciona una celda y usa el teclado numérico en pantalla o tu teclado.
+- Puedes moverte con las flechas y borrar con **Retroceso** o **Suprimir**.
+- Tienes **3 pistas** por partida: cada una rellena una celda correcta.
+- Si te bloqueas, **Resolver** completa el sudoku, pero esa partida no suma puntos.
 
-## Tecnologías
+## Dificultades y puntuación
 
-| Capa | Tecnología |
-|------|------------|
-| Backend | Node.js + Express |
-| Base de datos | SQLite integrado (`node:sqlite`) |
-| Autenticación | bcrypt + sesiones con cookie `HttpOnly` |
-| Frontend | HTML, CSS y JavaScript (vanilla) |
-| Tests | `node:test` + `node:assert` |
+| Dificultad | Puntos base |
+|------------|-------------|
+| Fácil | 100 |
+| Medio | 200 |
+| Difícil | 300 |
+| Experto | 400 |
 
-## Inicio rápido
+Los puntos se calculan con el tiempo que tardas, los errores y las pistas usadas:
+cuanto más rápido y limpio juegues, mayor será la recompensa. La partida perfecta es
+la que se gana sin errores y sin pistas.
 
-Requisitos: **Node.js 22.5 o superior** (recomendado Node 24).
+## Tu progreso
+
+Cada cuenta guarda:
+
+- Partidas jugadas y ganadas, puntos totales y mejor puntaje.
+- Mejor tiempo y estadísticas por dificultad.
+- Historial reciente con tiempo, errores, pistas y puntos.
+- **8 logros** que se desbloquean al alcanzar metas de victorias, velocidad,
+  partidas perfectas y puntos acumulados.
+
+## Funciones
+
+- Tableros aleatorios con solución única verificada en el servidor.
+- Cuatro dificultades, cronómetro y detección de errores.
+- Resaltado de fila, columna, caja y números iguales.
+- Deshacer, borrar celda y resolver automático.
+- Registro e inicio de sesión con sesiones seguras.
+- Panel de administración para gestionar cuentas y consultar estadísticas.
+- Interfaz responsive, sin frameworks: HTML, CSS y JavaScript puro.
+
+## Ejecutar el proyecto
+
+Necesitas **Node.js 22.5 o superior** (recomendado Node 24).
 
 ```bash
 npm install
@@ -47,18 +61,12 @@ npm start
 
 Abre <http://localhost:3000>.
 
-> Si el puerto 3000 está ocupado: `$env:PORT=3100; npm start` (PowerShell) o
-> `PORT=3100 npm start` (Bash).
+> Si el puerto está ocupado: `$env:PORT=3100; npm start` en PowerShell, o
+> `PORT=3100 npm start` en Bash.
 
-La base de datos se crea automáticamente en `data/sudoku.db`.
-
-### Administrador inicial
-
-| Usuario | Contraseña |
-|---------|------------|
-| `admin` | `Admin1234` |
-
-> Cámbiala desde el panel de administración después del primer inicio.
+La base de datos se crea sola en `data/sudoku.db`. La cuenta de administrador se crea
+en el primer arranque; consulta cómo definir su contraseña en
+[Configuración](docs/CONFIGURACION.md).
 
 ## Tests
 
@@ -66,8 +74,8 @@ La base de datos se crea automáticamente en `data/sudoku.db`.
 npm test
 ```
 
-Resultado esperado: **25 tests, 0 fallos**. Los tests de API usan una base de datos en
-memoria, así que no tocan tus datos reales.
+**27 tests automáticos** cubren el generador, la puntuación, la base de datos y la API
+completa. Usan una base de datos en memoria, así que no tocan tus datos reales.
 
 ## Documentación
 

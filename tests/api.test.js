@@ -9,7 +9,7 @@ const createApp = require('../src/app');
 const ADMIN = {
   username: 'admin',
   email: 'admin@test.local',
-  password: 'Admin1234'
+  password: 'ClaveAdmin123'
 };
 
 async function createContext() {

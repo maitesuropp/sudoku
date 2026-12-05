@@ -8,7 +8,7 @@
 | `DB_PATH` | `data/sudoku.db` | Ruta del archivo SQLite. |
 | `ADMIN_USERNAME` | `admin` | Usuario del admin inicial. |
 | `ADMIN_EMAIL` | `admin@sudoku.local` | Correo del admin inicial. |
-| `ADMIN_PASSWORD` | `Admin1234` | Contraseña del admin inicial. |
+| `ADMIN_PASSWORD` | Se genera al azar | Contraseña del admin inicial. |
 | `ADMIN_NAME` | `Administrador` | Nombre visible del admin inicial. |
 | `SESSION_TTL_MS` | 7 días | Duración de la sesión en milisegundos. |
 | `COOKIE_SECURE` | `0` | `1` para cookies `Secure` (requiere HTTPS). |
@@ -16,10 +16,13 @@
 Las variables de administrador solo se usan si **todavía no existe ningún admin**.
 Si ya existe, no se vuelve a crear ni se cambia su contraseña.
 
+Si no defines `ADMIN_PASSWORD`, el primer arranque genera una contraseña aleatoria y la
+muestra **una sola vez** en la consola. Guárdala antes de cerrar la terminal.
+
 Ejemplo en PowerShell:
 
 ```powershell
-$env:ADMIN_PASSWORD="UnaClaveMuySegura123"; npm start
+$env:ADMIN_PASSWORD="<tu-contraseña-segura>"; npm start
 ```
 
 ## Puntuación

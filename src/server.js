@@ -33,14 +33,12 @@ const server = app.listen(PORT, () => {
     console.log('  Se ha creado la cuenta de administrador:');
     console.log('    usuario:    ' + admin.username);
     console.log('    contraseña: ' + admin.password);
+    if (admin.generatedPassword) {
+      console.log('');
+      console.log('  La contraseña se ha generado automáticamente.');
+      console.log('  Guárdala ahora: no se volverá a mostrar.');
+    }
     console.log('  Cámbiala después de iniciar sesión.');
-    console.log('');
-  }
-
-  if (process.env.NODE_ENV !== 'production' &&
-      !process.env.ADMIN_PASSWORD &&
-      admin) {
-    console.log('  Aviso: contraseña de admin por defecto. Usa ADMIN_PASSWORD para cambiarla.');
     console.log('');
   }
 });
